@@ -1,0 +1,156 @@
+/* ===== Global Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #74ebd5 0%, #9face6 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+/* ===== Judul (opsional) ===== */
+h1 {
+  color: white;
+  margin-bottom: 20px;
+  text-shadow: 0px 3px 6px rgba(0,0,0,0.2);
+  font-size: 28px;
+}
+
+/* ===== Input Area ===== */
+.input-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  width: 100%;
+  max-width: 500px;
+  background: rgba(255,255,255,0.2);
+  padding: 12px;
+  border-radius: 12px;
+  backdrop-filter: blur(6px);
+}
+
+/* Input */
+#taskInput {
+  flex: 1 0 auto;
+  width: 70%;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+  background: white;
+  box-shadow: 0px 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Tombol tambah */
+#addBtn {
+  background: #ff6b6b;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: 0.3s;
+  box-shadow: 0px 3px 6px rgba(0,0,0,0.15);
+}
+
+#addBtn:hover {
+  background: #e63946;
+  transform: translateY(-2px);
+}
+
+/* ===== Task List ===== */
+#taskList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Card tiap task */
+#taskList li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 14px 16px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeIn 0.3s ease forwards;
+}
+
+#taskList li span {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Dropdown status */
+#taskList li select {
+  margin: 0 12px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: #f8f8f8;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Tombol hapus */
+#taskList li button.delete {
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+#taskList li button.delete:hover {
+  background: #cc0000;
+  transform: scale(1.1);
+}
+
+/* Status selesai */
+#taskList li.done span {
+  text-decoration: line-through;
+  color: #888;
+}
+
+/* ===== Animasi ===== */
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#taskList li.removing {
+  animation: fadeOut 0.3s ease forwards;
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
